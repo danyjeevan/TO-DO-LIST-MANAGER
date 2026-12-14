@@ -1,0 +1,82 @@
+
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 50
+
+struct Task {
+    int sno;
+    char title[50];
+    char status[10];
+};
+
+int main() {
+    struct Task tasks[MAX];
+    int count = 0;
+    int choice, sno, i;
+
+    while (1) {
+        printf("\n===== TO-DO LIST MANAGER =====\n");
+        printf("1. Add Task\n");
+        printf("2. View All Tasks\n");
+        printf("3. Mark Task as Done\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                if (count >= MAX) {
+                    printf("Task list is full!\n");
+                    break;
+                }
+
+                printf("Enter task title: ");
+                scanf(" %49[^\n]", tasks[count].title);
+
+                tasks[count].sno = count + 1;
+                strcpy(tasks[count].status, "Pending");
+                count++;
+
+                printf("Task added successfully!\n");
+                break;
+
+            case 2:
+                if (count == 0) {
+                    printf("No tasks available.\n");
+                } else {
+                    printf("\nS.No.  Task Title"
+                           "              Status\n");
+
+                    for (i = 0; i < count; i++) {
+                        printf("%-6d %-25s %s\n",
+                               tasks[i].sno,
+                               tasks[i].title,
+                               tasks[i].status);
+                    }
+                }
+                break;
+
+            case 3:
+                printf("Enter task S.No.: ");
+                scanf("%d", &sno);
+
+                if (sno < 1 || sno > count) {
+                    printf("Invalid S.No.!\n");
+                } else {
+                    strcpy(tasks[sno - 1].status, "Done");
+                    printf("Task marked as Done!\n");
+                }
+                break;
+
+            case 4:
+                printf("Exiting program.\n");
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
